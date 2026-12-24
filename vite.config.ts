@@ -6,6 +6,7 @@ import AutoImport from 'unplugin-auto-import/vite'
 import Components from 'unplugin-vue-components/vite'
 import { defineConfig } from 'vite'
 import VueDevTools from 'vite-plugin-vue-devtools'
+import { pwa } from './scripts/pwa.mjs'
 
 export default defineConfig(({ command }) => ({
   // 开发态也走同一个子路径：分成两套的话，资源路径写死成绝对路径这类缺陷只在构建产物里现形
@@ -16,6 +17,7 @@ export default defineConfig(({ command }) => ({
     },
   },
   plugins: [
+    pwa(),
     UnoCSS(),
     Vue({
       // 全站只用 script setup，构建时关掉让压缩器把 Options API 运行时整段删掉；

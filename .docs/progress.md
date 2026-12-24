@@ -44,3 +44,9 @@
 - **`noUncheckedIndexedAccess` 不开**：试过 211 个报错，没发现真缺陷；**CI 只在 push `main` 时跑**
 - **暗色主题下卡片投影几乎看不出，保持现状**：暗色底 `#04060a` 上黑影衬不出来，卡片主要靠与背景的底色差和顶边微光区分。
   用户知情后选定不加强；提亮 `--panel` 或边框都会连带改变演示区等用到这两个变量的地方
+
+## 2026-12-24 桌面安装与启动图
+
+浏览器使用 `public/favicon.svg`，安装图标使用 `brand/` 的纸感贴纸原图。`pnpm build` 生成带内容指纹的清单和 20 组横竖屏 iOS 启动图，并执行 `scripts/check-pwa.mjs`。不注册 Service Worker，不新增网页启动层。
+
+本地 `pnpm lint` 和 `pnpm build` 通过。Chrome 159 可解析清单，普通打开未请求启动图。`pnpm test`（725 项）通过。Chrome 选中 A 并切换推导面板，理论值和实际值均为 80px。安装范围限定在 `/todo-flex/`。iOS 主屏冷启动待真机验证。
