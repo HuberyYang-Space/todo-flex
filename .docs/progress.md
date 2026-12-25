@@ -11,7 +11,7 @@
 ## 待办
 
 - 真机待验：已安装用户的图标缓存、桌面入口与独立窗口、iOS 横竖屏冷启动。分别记录设备、系统、安装状态和实际表现。
-- 迁移至工作室服务器，生产切换和旧站清理以本文件后续验收记录为准。
+- 旧域名下添加的桌面入口需要从[新站](https://flex.huberyyang.site/)重新添加。
 
 ## 做过什么
 
@@ -46,7 +46,7 @@
 - **暗色主题下卡片投影几乎看不出，保持现状**：暗色底 `#04060a` 上黑影衬不出来，卡片主要靠与背景的底色差和顶边微光区分。
   用户知情后选定不加强；提亮 `--panel` 或边框都会连带改变演示区等用到这两个变量的地方
 
-## 2026-12-24 桌面安装与启动图
+## 2026-12-24 桌面安装与启动图（迁移前）
 
 - **本地构建**　浏览器使用[透明站标](../public/favicon.svg)，安装图标使用[B 版贴纸](../brand/)。`pnpm build` 生成带内容指纹的清单和 20 组共 40 张 iOS 横竖屏启动图，执行[资源校验](../scripts/check-pwa.mjs)。安装标识、启动入口与作用域均为 `/todo-flex/`。未注册 Service Worker，未增加网页启动层。
 - **本地验证**　`pnpm lint`、`pnpm test`（725 项）和 `pnpm build` 通过。Chrome 159 可解析清单，普通打开未请求启动图。选中 A 并切换推导面板，理论值和实际值均为 80px。
@@ -60,3 +60,11 @@
 - 用项目推导引擎复算示例。默认剩余 456px，仅将 A 的 `flex-grow` 调为 1 后，A、B、C 的理论宽度依次为 536、80、80px。本轮未做浏览器或真机复测。
 - 本地使用 Node.js 26.15.1 和已安装的 pnpm 11.23.0。`pnpm test` 通过 41 个文件、725 项测试。首次运行时沙箱限制了 UnoCSS 的本地端口，沙箱外复跑全部通过且未再报错。`pnpm lint` 和 `pnpm build`（含类型与安装资源校验）通过。
 - 提交前复验时，[推导步骤随机用例](../src/components/playground/DerivationSteps.spec.ts#L246)曾超过 5 秒限制。保持原配置，单独运行 `pnpm vitest run src/components/playground/DerivationSteps.spec.ts` 通过 17 项，随后 `pnpm test` 通过全部 725 项。未能复现超时，原因未确认。
+
+## 2026-12-25 迁入工作室域名
+
+- [首次发布](https://github.com/HuberyYang-Space/todo-flex/actions/runs/51743237576) `309e8fa` 已在 [Flex 演示](https://flex.huberyyang.site/) 验收。[部署和回退](architecture.md#静态发布与回退)以静态版本为单位。生产入口与清单统一使用根路径，原分享参数编码不变。新会话已自动加载域名、章程和发布规则。
+- 本机 Node.js 24.13.0、pnpm 11.23.0。旧产物被根路径断言拦截，新产物通过。运行 `pnpm test`（41 个文件、725 项）、`pnpm lint`、`pnpm build` 和 `python3 -B -m unittest discover -s deploy -v`（4 项）通过。旧提交模拟跳过，损坏包拒收，连续发布、回退、健康检查异常和终止信号均验证。三次 Nginx 配置检查通过，平滑重载前后 7 个相邻站点入口均为 200。
+- 公网 HTTP 308 保留查询参数，HTTPS 首页与 49 份引用资源可读，含 40 张启动图。不存在的路径及资源均为 404。无头 Chrome 实测 A 从 80px 增至 536px，分享重开一致。博客案例理论 58.7px，三个盒子实际均为 120px。独立应用窗口实测 `display-mode: standalone`，浏览器未报告安装条件错误。未做设备安装或 iOS 真机冷启动验收。
+- [博客](https://github.com/HuberyYang-Space/my-blog/actions/runs/51743920406)和[三版个人主页](https://github.com/HuberyYang-Space/about-me/actions/runs/51744298309)已发布。后台 Chrome 在五个页面核对六处链接，文章查询串保持一致，实际案例和 CSS 高亮通过。博客本地构建使用与已有 SQLite 模块匹配的 Node.js 26。主页发布首次遇到 React 复制提示末次观测为 5.98px，期望为 0。原提交下完整 React 首页测试连续三次通过，远端第二次通过，未修改动效或断言，首次偏差原因未确认。
+- 旧站已撤销。GitHub 回读 `has_pages=false`，Pages 接口 404。清除 22 条旧部署记录、1 份 Pages 产物和专属环境，保留普通工作流历史与新站生产环境。旧首页和旧带参链接均返回 404，新站两者均为 200。仓库主页与工作室品牌表已更新。
