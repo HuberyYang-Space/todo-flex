@@ -3,7 +3,7 @@
 ## 每次开工
 
 1. 读[项目规则](../../AGENTS.md)和[当前进度](../progress.md)，确认本轮目标、已定取舍和待验项。修改子目录前，再查目标路径上的项目规则。
-2. 用 `git status --short --branch` 和 `git log -1 --oneline --decorate` 核对工作树、分支与版本。日常开发在 `dev`，推送到 `main` 会触发 [GitHub Pages 部署](../../.github/workflows/deploy.yml)。
+2. 用 `git status --short --branch` 和 `git log -1 --oneline --decorate` 核对工作树、分支与版本。日常开发在 `dev`，推送到 `main` 会触发 [工作室服务器部署](../../.github/workflows/deploy.yml)。
 3. 核实本轮可用的工具和授权。旧会话记录只作线索。浏览器验证、合并、推送和发布都要核对当前授权。用户要求提交时使用 `$commit`，缺少必要的质量检查时按该技能停止提交。
 
 ## 按任务查阅
@@ -15,12 +15,12 @@
 | 改演示区、主题、输入或分享行为 | 先核对[已定取舍](../progress.md#用户定过的取舍)与[踩坑档案](../pitfalls.md)，避免破坏演示与导出 CSS 的一致性。 |
 | 验收页面或动效 | 获得本任务的浏览器授权后，按[浏览器验证](../browser-verification.md)核对数值。视觉和动效按全局规则检查实际渲染画面，防止漏掉过渡中的异常。 |
 | 优化打包体积 | 先看[已有测量](../bundle-optimization.md)，确认所用版本和比较基准。 |
-| 改安装配置或检查发布 | 对照 [Vite 子路径](../../vite.config.ts)、[安装资源生成](../../scripts/pwa.mjs)、[构建校验](../../scripts/check-pwa.mjs)与[部署工作流](../../.github/workflows/deploy.yml)，核对发布版本和安装入口。 |
+| 改安装配置或检查发布 | 对照 [Vite 根路径](../../vite.config.ts)、[安装资源生成](../../scripts/pwa.mjs)、[构建校验](../../scripts/check-pwa.mjs)与[部署工作流](../../.github/workflows/deploy.yml)，核对发布版本和安装入口。 |
 
 ## 品牌与工作室协作
 
 日常开发、缺陷修复和文档校对在本项目完成。涉及品牌身份、站标、安装素材变更或明确交办的工作室协作时，从本机[全局接续索引](../../../../../.codex/project-memories/README.md)的 `influence-ops` 项进入工作室统一入口，按任务查阅获准资料。外部贡献者可直接使用上表中的仓库文档。
 
 - **品牌核对**　查「品牌切换表」中的「Flex 演示」一行。将[浏览器站标](../../public/favicon.svg)与透明版核对，将[桌面及 Apple 图标](../../brand/)与 B 版贴纸 PNG 核对。两套素材分开维护，避免从透明站标重绘安装图标。
-- **工作室交接**　查「项目登记」中的 `todo-flex` 行，核对任务、版本、权限与验收条件。只共享获准的[公开演示](https://huberyyang-space.github.io/todo-flex/)和必要的验证摘要。推广与发布另核授权。
+- **工作室交接**　查「项目登记」中的 `todo-flex` 行，核对任务、版本、权限与验收条件。只共享获准的[公开演示](https://flex.huberyyang.site/)和必要的验证摘要。推广与发布另核授权。
 - **结果记录**　在[项目进度](../progress.md)记录版本、验证环境、结果和待验项。工作室协作按原事项交接，注明下一步与负责人。总部资料不可用时，注明缺少的依据，继续可独立完成的本地工作。

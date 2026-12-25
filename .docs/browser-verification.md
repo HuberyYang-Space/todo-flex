@@ -19,9 +19,9 @@ happy-dom 不排版，凡是取决于真实排版、字体、绘制顺序的判�
 页面 `visibilityState` 是 `visible`、rAF 真跑，视口可用 `Emulation.setDeviceMetricsOverride` 压到 390px，
 `Emulation.setEmulatedMedia` 能切 `prefers-reduced-motion` 与 `prefers-color-scheme`。驱动脚本很短（launch → 找 page target → 连 WebSocket → `send`），每次按需重写。
 
-- 开发态连 `http://127.0.0.1:<端口>/todo-flex/`（站点 `base` 是 `/todo-flex/`，根路径只有 404；`localhost` 可能解析到本机别的项目）。
+- 开发态连 `http://127.0.0.1:<端口>/`（`localhost` 可能解析到本机别的项目）。
   起服务用 `BROWSER=none pnpm dev --port <端口> --strictPort`，否则会自动开浏览器
-- **构造状态不要点界面**：页面里 `await import('/todo-flex/src/core/urlCodec.ts')`，用 `encode()` 拼出分享链接再导航过去。注意链接解码会把越界值夹回属性表的区间（比如容器宽下限 200）
+- **构造状态不要点界面**：页面里 `await import('/src/core/urlCodec.ts')`，用 `encode()` 拼出分享链接再导航过去。注意链接解码会把越界值夹回属性表的区间（比如容器宽下限 200）
 - **改过的模块要从已加载资源里找 URL 再 `import()`**：Vite 热更新后应用引用的是带 `?t=` 的 URL，裸路径拿到另一份模块实例，单例状态是空的。在 `performance.getEntriesByType('resource')` 里按路径找
 - **采 GSAP 动画用 `gsap.ticker.add` 挂采样回调**，不要自己开 rAF（可能排在 gsap 前面，采到中间值）；gsap 实例同样从已加载资源里找 `deps/gsap.js`
 - **随机扫描要专门造小数排版**（任意整数宽与 gap、`7%` / `33%` 这类 basis）：整数排版下取整类缺陷几乎看不见

@@ -4,14 +4,14 @@
 
 ## 当前状态
 
-- [Flex 演示](https://huberyyang-space.github.io/todo-flex/) 是 HuberyYang Studio（HuberyYang 工作室）的开源交互作品。技术决策和验证记录留在本仓库，品牌事项按[协作目录](./codex-context/README.md#品牌与工作室协作)核对。
+- [Flex 演示](https://flex.huberyyang.site/) 是 HuberyYang Studio（HuberyYang 工作室）的开源交互作品。技术决策和验证记录留在本仓库，品牌事项按[协作目录](./codex-context/README.md#品牌与工作室协作)核对。
 - 2026-10-09 起进入长期维护期，处理缺陷、安全更新和用户已确认的优化。新增功能按具体需求另行确认。
-- 最近记录的上线版本为 [`1227b5b`](https://github.com/HuberyYang-Space/todo-flex/actions/runs/51544685849)（2026-12-24）。推送到 `main` 后，[部署工作流](../.github/workflows/deploy.yml)依次运行 lint、测试和构建，再发布到 GitHub Pages。
+- 迁移前的 Pages 版本为 [`1227b5b`](https://github.com/HuberyYang-Space/todo-flex/actions/runs/51544685849)（2026-12-24）。推送到 `main` 后，[部署工作流](../.github/workflows/deploy.yml)依次运行 lint、测试和构建，再发布至工作室服务器。
 
 ## 待办
 
 - 真机待验：已安装用户的图标缓存、桌面入口与独立窗口、iOS 横竖屏冷启动。分别记录设备、系统、安装状态和实际表现。
-- 下一轮优化由用户指定范围，本轮只更新协作文档。
+- 迁移至工作室服务器，生产切换和旧站清理以本文件后续验收记录为准。
 
 ## 做过什么
 

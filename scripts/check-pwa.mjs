@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 
-const scope = '/todo-flex/'
+const scope = '/'
 const root = new URL('../dist/', import.meta.url)
 const html = readFileSync(new URL('index.html', root), 'utf8')
 const links = html.match(/<link\b[^>]*>/g) || []

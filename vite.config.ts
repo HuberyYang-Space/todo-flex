@@ -9,8 +9,6 @@ import VueDevTools from 'vite-plugin-vue-devtools'
 import { pwa } from './scripts/pwa.mjs'
 
 export default defineConfig(({ command }) => ({
-  // 开发态也走同一个子路径：分成两套的话，资源路径写死成绝对路径这类缺陷只在构建产物里现形
-  base: '/todo-flex/',
   resolve: {
     alias: {
       '~': path.resolve(import.meta.dirname, 'src'),

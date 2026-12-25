@@ -1,4 +1,4 @@
-name: 部署到 GitHub Pages
+name: 验证并发布 Flex 演示
 
 on:
   push:
@@ -8,49 +8,85 @@ on:
 permissions:
   contents: read
 
-# 同一时刻只跑一个部署；不取消进行中的那个，免得半路把已经开始的发布掐断
+# 从验证开始串行处理 main，避免慢构建在新版本之后排队。
 concurrency:
-  group: pages
+  group: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && 'todo-flex-production' || github.run_id }}
   cancel-in-progress: false
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    # 只读：configure-pages 要读 Pages 站点配置，写权限只给真正发布的 deploy
-    permissions:
-      contents: read
-      pages: read
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      digest: ${{ steps.package.outputs.digest }}
+      artifact: ${{ steps.upload.outputs.artifact-id }}
     steps:
-      - uses: actions/checkout@v7
-
-      # pnpm 版本不写死在这里，由 package.json 的 packageManager 字段决定
-      - uses: pnpm/action-setup@v6
-
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 24
           cache: pnpm
-
       - run: pnpm install --frozen-lockfile
-
       - run: pnpm lint
       - run: pnpm test
       - run: pnpm build
-
-      - uses: actions/configure-pages@v6
-      - uses: actions/upload-pages-artifact@v5
+      - name: 验证发布与回退
+        id: package
+        run: |
+          python3 -B -m unittest discover -s deploy -v
+          (cd dist && python3 -m zipfile -c ../flex.zip index.html assets)
+          echo "digest=$(sha256sum flex.zip | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        id: upload
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         with:
-          path: dist
+          name: todo-flex-${{ github.sha }}-${{ github.run_attempt }}
+          path: flex.zip
+          if-no-files-found: error
+          retention-days: 1
 
   deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    environment: production
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
-      - id: deployment
-        uses: actions/deploy-pages@v5
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          artifact-ids: ${{ needs.verify.outputs.artifact }}
+          merge-multiple: true
+      - name: 发布已验证的 main
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DIGEST: ${{ needs.verify.outputs.digest }}
+          HOST: ${{ secrets.FLEX_SSH_HOST }}
+          KEY: ${{ secrets.FLEX_SSH_PRIVATE_KEY }}
+          KNOWN_HOSTS: ${{ secrets.FLEX_SSH_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          if [[ ! "$DIGEST" =~ ^[0-9a-f]{64}$ || $(sha256sum flex.zip | cut -d' ' -f1) != "$DIGEST" ]]; then
+            echo '静态发布包摘要不符'
+            exit 1
+          fi
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          if [[ "$latest" != "$GITHUB_SHA" ]]; then
+            echo 'main 已更新，跳过旧版本'
+            exit 0
+          fi
+          umask 077
+          temp=$(mktemp -d)
+          trap 'rm -rf -- "$temp"' EXIT
+          printf '%s\n' "$KEY" > "$temp/key"
+          printf '%s\n' "$KNOWN_HOSTS" > "$temp/known_hosts"
+          unset KEY KNOWN_HOSTS GH_TOKEN
+          {
+            printf '%s %s\n' "$GITHUB_SHA" "$DIGEST"
+            cat flex.zip
+          } | ssh -T -i "$temp/key" -o BatchMode=yes -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes -o "UserKnownHostsFile=$temp/known_hosts" \
+            -o ConnectTimeout=15 -o ConnectionAttempts=3 "flex-deploy@$HOST" publish
