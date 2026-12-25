@@ -4,9 +4,15 @@
 [![star badge](https://img.shields.io/static/v1?label=%F0%9F%8C%9F&message=If%20Useful&style=flat-square&color=BC4E99)](https://github.com/HuberyYang-Space/todo-flex)
 [![license](https://img.shields.io/github/license/HuberyYang-Space/todo-flex?style=flat-square)](https://opensource.org/license/MIT)
 
-CSS Flexbox 交互演示站，讲 flex 的尺寸是怎么算出来的。
+todo-flex（Flex 演示）是 HuberyYang Studio（HuberyYang 工作室）的开源交互作品。调一调 CSS Flexbox 属性，就能逐步算出每个盒子的尺寸，再和浏览器实际渲染的结果对照。
 
 在线演示：**[huberyyang-space.github.io/todo-flex](https://huberyyang-space.github.io/todo-flex/)**
+
+## 试一试，盒子 A 为什么会变成 536px？
+
+1. 打开在线演示。默认容器宽 720px，三个盒子各宽 80px，两个间隙各占 12px。剩余空间是 `720 − 3 × 80 − 2 × 12 = 456px`。
+2. 选中盒子 A，把它的 `flex-grow` 从 `0` 调到 `1`。B 和 C 保持为 `0`，所以 A 分到全部 456px，宽度变成 `80 + 456 = 536px`。
+3. 在「理论值与实际值」面板打开「推导过程」，看公式如何代入。切回「明细」，对照三个盒子的浏览器实测宽度。
 
 ## 🤔 为什么再做一个
 
@@ -41,6 +47,19 @@ todo-flex 把浏览器藏起来的这段计算摊开：
 Vue 3（`script setup`）· Vite · TypeScript · UnoCSS · VueUse · GSAP Flip · Shiki · Vitest · [@antfu/eslint-config](https://github.com/antfu/eslint-config)
 
 推导引擎住在 [`src/core/`](./src/core)，零 DOM 依赖，连 Vue 都不 import，全部由单元测试驱动。理论值那一侧的可信度就建立在这上面。
+
+## 本地运行
+
+使用 Node.js 24 或更高版本，pnpm 版本见 [package.json](./package.json) 的 `packageManager`。
+
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+开发服务器会自动打开浏览器。手动访问时，请在终端显示的本地地址下打开 `/todo-flex/`。
+
+`pnpm test` 运行单元测试，`pnpm lint` 检查代码，`pnpm build` 执行类型检查、生产构建和安装资源校验。
 
 ## 📜 许可证
 

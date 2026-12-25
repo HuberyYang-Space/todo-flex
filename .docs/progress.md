@@ -4,13 +4,14 @@
 
 ## 当前状态
 
-- 已上线：<https://huberyyang-space.github.io/todo-flex/>，推 `main` 由 [deploy.yml](../.github/workflows/deploy.yml) 跑 lint / test / build 后发布
-- 2026-10-09 起正式进入维护期，不再主动加功能；`main` 与 `dev` 以 `git log` 为准
-- `pnpm test` 725/725、`pnpm lint`、`pnpm tscheck`、`pnpm build` 全部通过
+- [Flex 演示](https://huberyyang-space.github.io/todo-flex/) 是 HuberyYang Studio（HuberyYang 工作室）的开源交互作品。技术决策和验证记录留在本仓库，品牌事项按[协作目录](./codex-context/README.md#品牌与工作室协作)核对。
+- 2026-10-09 起进入长期维护期，处理缺陷、安全更新和用户已确认的优化。新增功能按具体需求另行确认。
+- 最近记录的上线版本为 [`1227b5b`](https://github.com/HuberyYang-Space/todo-flex/actions/runs/51544685849)（2026-12-24）。推送到 `main` 后，[部署工作流](../.github/workflows/deploy.yml)依次运行 lint、测试和构建，再发布到 GitHub Pages。
 
 ## 待办
 
-无。维护期只修缺陷、跟进依赖安全更新。
+- 真机待验：已安装用户的图标缓存、桌面入口与独立窗口、iOS 横竖屏冷启动。分别记录设备、系统、安装状态和实际表现。
+- 下一轮优化由用户指定范围，本轮只更新协作文档。
 
 ## 做过什么
 
@@ -41,12 +42,21 @@
 - **theme-color 跟系统主题**，站内切换主题时浏览器外观色不跟；不做分享图
 - **演示区盒子不做右键菜单**：会挡住浏览器原生的「检查」，而对真实 DOM 右键检查正是本站用户最常做的事；「新增」与盒子位置无关、「重置」是不可撤销的全局操作，都不属于单个盒子。改为 Delete / Backspace 快捷键
 - **两个页签的表格四列等宽**：用户明知代价后选定——1024 宽时每列约 82px，有诊断时明细表每行折到 121px、需要在面板内滚动
-- **`noUncheckedIndexedAccess` 不开**：试过 211 个报错，没发现真缺陷；**CI 只在 push `main` 时跑**
+- **`noUncheckedIndexedAccess` 不开**：试过 211 个报错，没发现真缺陷。自动部署仅由推送到 `main` 触发，[工作流](../.github/workflows/deploy.yml)另支持手动触发。
 - **暗色主题下卡片投影几乎看不出，保持现状**：暗色底 `#04060a` 上黑影衬不出来，卡片主要靠与背景的底色差和顶边微光区分。
   用户知情后选定不加强；提亮 `--panel` 或边框都会连带改变演示区等用到这两个变量的地方
 
 ## 2026-12-24 桌面安装与启动图
 
-浏览器使用 `public/favicon.svg`，安装图标使用 `brand/` 的纸感贴纸原图。`pnpm build` 生成带内容指纹的清单和 20 组横竖屏 iOS 启动图，并执行 `scripts/check-pwa.mjs`。不注册 Service Worker，不新增网页启动层。
+- **本地构建**　浏览器使用[透明站标](../public/favicon.svg)，安装图标使用[B 版贴纸](../brand/)。`pnpm build` 生成带内容指纹的清单和 20 组共 40 张 iOS 横竖屏启动图，执行[资源校验](../scripts/check-pwa.mjs)。安装标识、启动入口与作用域均为 `/todo-flex/`。未注册 Service Worker，未增加网页启动层。
+- **本地验证**　`pnpm lint`、`pnpm test`（725 项）和 `pnpm build` 通过。Chrome 159 可解析清单，普通打开未请求启动图。选中 A 并切换推导面板，理论值和实际值均为 80px。
+- **生产验证**　按当日发布记录，[部署任务](https://github.com/HuberyYang-Space/todo-flex/actions/runs/51544685849)完成。线上盒子 A 理论值和实际值均为 80px，可切换推导与明细面板。安装后的真机表现见[待办](#待办)。
 
-本地 `pnpm lint` 和 `pnpm build` 通过。Chrome 159 可解析清单，普通打开未请求启动图。`pnpm test`（725 项）通过。Chrome 选中 A 并切换推导面板，理论值和实际值均为 80px。安装范围限定在 `/todo-flex/`。iOS 主屏冷启动待真机验证。
+## 2026-12-25 品牌协作接入
+
+更新[项目规则](../AGENTS.md)、[公开说明](../README.md)和[协作目录](./codex-context/README.md)。浏览器站标与 5 张安装图标逐字节比对，均与本站定稿一致。站点代码、素材和部署配置未改动。
+
+- 新建只读 Codex 会话，在未调用工具和读取文件的情况下复述了新增规则。四份文档的本地引用与锚点均已核对。
+- 用项目推导引擎复算示例。默认剩余 456px，仅将 A 的 `flex-grow` 调为 1 后，A、B、C 的理论宽度依次为 536、80、80px。本轮未做浏览器或真机复测。
+- 本地使用 Node.js 26.15.1 和已安装的 pnpm 11.23.0。`pnpm test` 通过 41 个文件、725 项测试。首次运行时沙箱限制了 UnoCSS 的本地端口，沙箱外复跑全部通过且未再报错。`pnpm lint` 和 `pnpm build`（含类型与安装资源校验）通过。
+- 提交前复验时，[推导步骤随机用例](../src/components/playground/DerivationSteps.spec.ts#L246)曾超过 5 秒限制。保持原配置，单独运行 `pnpm vitest run src/components/playground/DerivationSteps.spec.ts` 通过 17 项，随后 `pnpm test` 通过全部 725 项。未能复现超时，原因未确认。

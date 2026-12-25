@@ -1,32 +1,26 @@
-# todo-flex：Codex 接续入口
+# todo-flex 协作目录
 
 ## 每次开工
 
-1. 读取根目录和目标子目录的 AGENTS.md，再读下面现役进度入口。
-2. 将旧记忆与当前 Git／文档核对后接续；不重做已完成事项，不把历史授权当作新的推送、合并、发版或浏览器授权。
-3. 旧会话 UUID、checkpoint ref、SDD 工作区只是历史线索，不能当作 Codex 的会话 ID 直接 resume。
+1. 读[项目规则](../../AGENTS.md)和[当前进度](../progress.md)，确认本轮目标、已定取舍和待验项。修改子目录前，再查目标路径上的项目规则。
+2. 用 `git status --short --branch` 和 `git log -1 --oneline --decorate` 核对工作树、分支与版本。日常开发在 `dev`，推送到 `main` 会触发 [GitHub Pages 部署](../../.github/workflows/deploy.yml)。
+3. 核实本轮可用的工具和授权。旧会话记录只作线索。浏览器验证、合并、推送和发布都要核对当前授权。用户要求提交时使用 `$commit`，缺少必要的质量检查时按该技能停止提交。
 
-## 迁移时工作区快照
+## 按任务查阅
 
-- 项目路径：`/Users/hubery/Desktop/code/todo-flex`
-- 分支：`dev`
-- HEAD：`90dc636029411c705475afecbe1a15aa5af3d296`
-- 迁移前 Git 状态条目：0。这是 2026-10-31 的快照，开工前重新核对。
+| 任务 | 入口与核对重点 |
+| --- | --- |
+| 了解产品或复现示例 | [项目说明](../../README.md)给出操作步骤和本地运行方式。[属性表](../../src/data/flexProperties.ts)决定控件和默认值。 |
+| 调整尺寸推导、观测或诊断 | 先看[架构与数据流](../architecture.md)，分清理论推导、实际排版和差异归因。 |
+| 改演示区、主题、输入或分享行为 | 先核对[已定取舍](../progress.md#用户定过的取舍)与[踩坑档案](../pitfalls.md)，避免破坏演示与导出 CSS 的一致性。 |
+| 验收页面或动效 | 获得本任务的浏览器授权后，按[浏览器验证](../browser-verification.md)核对数值。视觉和动效按全局规则检查实际渲染画面，防止漏掉过渡中的异常。 |
+| 优化打包体积 | 先看[已有测量](../bundle-optimization.md)，确认所用版本和比较基准。 |
+| 改安装配置或检查发布 | 对照 [Vite 子路径](../../vite.config.ts)、[安装资源生成](../../scripts/pwa.mjs)、[构建校验](../../scripts/check-pwa.mjs)与[部署工作流](../../.github/workflows/deploy.yml)，核对发布版本和安装入口。 |
 
-## 现役文档入口
+## 品牌与工作室协作
 
-- [.docs/progress.md](../progress.md)
-- [.docs/PROGRESS.md](../PROGRESS.md)
-- [.docs/architecture.md](../architecture.md)
-- [README.md](../../README.md)
+日常开发、缺陷修复和文档校对在本项目完成。涉及品牌身份、站标、安装素材变更或明确交办的工作室协作时，从本机[全局接续索引](../../../../../.codex/project-memories/README.md)的 `influence-ops` 项进入工作室统一入口，按任务查阅获准资料。外部贡献者可直接使用上表中的仓库文档。
 
-## 迁入的项目记忆
-
-- 未发现该项目单独保存的非空 auto-memory；原项目规则和协作文档已接入。
-
-跨项目偏好与其他项目索引：[全局接续索引](../../../../../.codex/project-memories/README.md)
-
-## 工具与兼容性
-
-- 先检查本次实际可用的技能和 MCP；文档写过某技能不代表它已经迁入。Superpowers、dataviz、avue-design、blade-design、blade-commit 若不可用，明确缺项，不伪称执行。
-- commit 的质量门禁尚未迁入时按该 skill 停止；不绕过现有项目的分支／发布约定。
+- **品牌核对**　查「品牌切换表」中的「Flex 演示」一行。将[浏览器站标](../../public/favicon.svg)与透明版核对，将[桌面及 Apple 图标](../../brand/)与 B 版贴纸 PNG 核对。两套素材分开维护，避免从透明站标重绘安装图标。
+- **工作室交接**　查「项目登记」中的 `todo-flex` 行，核对任务、版本、权限与验收条件。只共享获准的[公开演示](https://huberyyang-space.github.io/todo-flex/)和必要的验证摘要。推广与发布另核授权。
+- **结果记录**　在[项目进度](../progress.md)记录版本、验证环境、结果和待验项。工作室协作按原事项交接，注明下一步与负责人。总部资料不可用时，注明缺少的依据，继续可独立完成的本地工作。

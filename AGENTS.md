@@ -9,6 +9,12 @@ todo-flex 是 CSS Flexbox 交互演示站，已上线（<https://huberyyang-spac
 把纯函数推导出的理论值与浏览器实际渲染值并排校验，不一致时指出是哪条规则（`min-width: auto` 等）介入了。
 **这道「理论 vs 实际的缝隙」是产品的差异化，所有技术决策都为它服务。**
 
+todo-flex（Flex 演示）是 HuberyYang Studio（HuberyYang 工作室）旗下的开源交互作品。日常维护和已确认的优化在本仓库完成。
+
+涉及品牌身份、站标或安装素材变更，或用户明确交办工作室协作时，按[项目接续索引](./.docs/codex-context/README.md#品牌与工作室协作)查对应的总部记录。普通项目任务直接按本仓库规则执行。跨项目共享限获准的公开演示与验证摘要，推广和发布须另核授权。
+
+浏览器使用[金眼猫透明站标](./public/favicon.svg)，桌面与 Apple 图标使用[本站 B 版贴纸](./brand/)。调整安装或部署配置时，核对 `/todo-flex/` 子路径、安装标识、启动入口和作用域，运行[构建校验](./scripts/check-pwa.mjs)。构建、上线与真机验收分开记录。
+
 ## 每次必读
 
 - **每次开工** → 读 [`.docs/progress.md`](./.docs/progress.md)：现在的状态与待办。
